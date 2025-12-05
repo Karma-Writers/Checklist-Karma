@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist Pre-Lancio Amazon Ads</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #020617;
+      min-height: 100vh;
+      padding: 2rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(to right, rgba(245, 158, 11, 0.2), rgba(249, 115, 22, 0.2));
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 9999px;
+      padding: 0.375rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.875rem;
+      color: #fbbf24;
+      font-weight: 500;
+    }
+
+    .title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      background: linear-gradient(to right, #fff, #e2e8f0, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle {
+      color: #64748b;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .icons-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .icon-circle {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    /* Sections */
+    .section {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid;
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 8rem;
+      height: 8rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      filter: blur(40px);
+      transform: translate(50%, -50%);
+    }
+
+    .section.blue { background: linear-gradient(to bottom right, #2563eb, #1e40af); border-color: rgba(59, 130, 246, 0.3); }
+    .section.purple { background: linear-gradient(to bottom right, #9333ea, #6b21a8); border-color: rgba(168, 85, 247, 0.3); }
+    .section.amber { background: linear-gradient(to bottom right, #d97706, #92400e); border-color: rgba(245, 158, 11, 0.3); }
+    .section.emerald { background: linear-gradient(to bottom right, #059669, #065f46); border-color: rgba(16, 185, 129, 0.3); }
+    .section.cyan { background: linear-gradient(to bottom right, #0891b2, #155e75); border-color: rgba(6, 182, 212, 0.3); }
+    .section.rose { background: linear-gradient(to bottom right, #e11d48, #9f1239); border-color: rgba(244, 63, 94, 0.3); }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-icon {
+      flex-shrink: 0;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .section.blue .section-icon { background: rgba(59, 130, 246, 0.2); }
+    .section.purple .section-icon { background: rgba(168, 85, 247, 0.2); }
+    .section.amber .section-icon { background: rgba(245, 158, 11, 0.2); }
+    .section.emerald .section-icon { background: rgba(16, 185, 129, 0.2); }
+    .section.cyan .section-icon { background: rgba(6, 182, 212, 0.2); }
+    .section.rose .section-icon { background: rgba(244, 63, 94, 0.2); }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.875rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    /* Checklist items */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .checklist-item:hover .item-text {
+      color: #fff;
+    }
+
+    .checklist-item.checked {
+      opacity: 0.6;
+    }
+
+    .checklist-item.checked .item-text {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .checkbox {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 0.25rem;
+      border: 2px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      margin-top: 0.125rem;
+    }
+
+    .checklist-item:hover .checkbox {
+      border-color: #34d399;
+    }
+
+    .checklist-item.checked .checkbox {
+      background: #10b981;
+      border-color: #10b981;
+    }
+
+    .checkbox svg {
+      width: 0.75rem;
+      height: 0.75rem;
+      stroke: white;
+      stroke-width: 3;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .checklist-item.checked .checkbox svg {
+      opacity: 1;
+    }
+
+    .item-text {
+      color: #cbd5e1;
+      transition: all 0.3s ease;
+    }
+
+    /* Campaign cards */
+    .campaign-card {
+      background: rgba(30, 41, 59, 0.5);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(51, 65, 85, 0.5);
+    }
+
+    .campaign-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .campaign-number {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.5rem;
+      background: rgba(168, 85, 247, 0.3);
+      color: #c4b5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .campaign-title {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .campaign-note {
+      font-size: 0.75rem;
+      color: rgba(251, 191, 36, 0.8);
+      margin-bottom: 0.75rem;
+      margin-left: 2.5rem;
+      font-style: italic;
+      background: rgba(245, 158, 11, 0.1);
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+    }
+
+    .campaign-content {
+      margin-left: 0.5rem;
+    }
+
+    /* Bullet items */
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-left: 2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .bullet {
+      color: #fbbf24;
+      margin-top: 0.25rem;
+    }
+
+    .bullet-text {
+      color: #94a3b8;
+      font-size: 0.875rem;
+    }
+
+    /* Tip box */
+    .tip-box {
+      margin-top: 1rem;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+
+    .tip-box p {
+      color: #67e8f9;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .tip-box .highlight {
+      font-weight: 600;
+      color: #a5f3fc;
+    }
+
+    /* Colored values */
+    .green { color: #34d399; font-weight: 600; }
+    .amber { color: #fbbf24; font-weight: 600; }
+    .cyan { color: #22d3ee; font-weight: 600; }
+    .purple { color: #c4b5fd; font-weight: 600; }
+    .rose { color: #fb7185; font-weight: 600; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid #1e293b;
+      margin-top: 2rem;
+      color: #475569;
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem;
+      }
+      
+      .section {
+        padding: 1rem;
+      }
+      
+      .section-header {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="badge">Amazon Ads Strategy</div>
+      <h1 class="title">Checklist Pre-Lancio</h1>
+      <p class="subtitle">Guida completa per strutturare e ottimizzare le tue campagne pubblicitarie su Amazon KDP</p>
+      <div class="icons-row">
+        <div class="icon-circle">📋</div>
+        <div class="icon-circle">🎯</div>
+        <div class="icon-circle">📊</div>
+        <div class="icon-circle">⚡</div>
+        <div class="icon-circle">🔄</div>
+        <div class="icon-circle">⚠️</div>
+      </div>
+    </div>
+
+    <!-- CHECKLIST PRE-LANCIO -->
+    <div class="section blue">
+      <div class="section-header">
+        <div class="section-icon">📋</div>
+        <div>
+          <h2 class="section-title">Checklist Pre-Lancio</h2>
+          <p class="section-subtitle">Fondamentale per una partenza strutturata e per evitare errori costosi. Una preparazione accurata riduce il rischio di sprecare budget e aumenta le probabilità di successo iniziale.</p>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Preparare file keywords generiche (max 1000, 300/400 sufficienti)</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Preparare file ASIN correlati</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Preparare file keywords close match (aggiornarlo con i termini di ricerca)</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Verificare budget disponibile</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETUP 4 CAMPAGNE BASE -->
+    <div class="section purple">
+      <div class="section-header">
+        <div class="section-icon">🎯</div>
+        <div>
+          <h2 class="section-title">Setup 4 Campagne Base</h2>
+          <p class="section-subtitle">Ogni campagna ha uno scopo specifico e insieme creano una strategia completa che copre tutti gli aspetti della pubblicità su Amazon. La diversificazione riduce il rischio e massimizza le opportunità.</p>
+        </div>
+      </div>
+      <div class="section-content">
+        
+        <!-- Campagna 1 -->
+        <div class="campaign-card">
+          <div class="campaign-header">
+            <span class="campaign-number">1</span>
+            <span class="campaign-title">Campagna Keywords Generic</span>
+          </div>
+          <div class="campaign-content">
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Budget: <span class="green">10€/giorno</span></span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Targeting: <span class="cyan">Manuale</span></span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Bid fisso: <span class="amber">0,35€</span></span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Match Type: <span class="purple">Broad</span></span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Inserire fino a 1000 keywords</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campagna 2 -->
+        <div class="campaign-card">
+          <div class="campaign-header">
+            <span class="campaign-number">2</span>
+            <span class="campaign-title">Campagna Products</span>
+          </div>
+          <div class="campaign-content">
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Budget: <span class="green">10€/giorno</span></span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Targeting: <span class="cyan">Manuale</span></span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Bid fisso: <span class="amber">0,30€</span></span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Inserire categorie rilevanti</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Inserire ASIN correlati</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campagna 3 -->
+        <div class="campaign-card">
+          <div class="campaign-header">
+            <span class="campaign-number">3</span>
+            <span class="campaign-title">Campagna Close Match</span>
+          </div>
+          <div class="campaign-note">💡 Attivala non da subito, ma dopo che hai già i termini di ricerca derivanti da quelli che hanno già fatto acquisti</div>
+          <div class="campaign-content">
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Budget: <span class="green">10€/giorno</span></span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Bid phrase: <span class="amber">0,45€</span></span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Bid exact: <span class="amber">0,55€</span></span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Verificare Match Type corretti</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campagna 4 -->
+        <div class="campaign-card">
+          <div class="campaign-header">
+            <span class="campaign-number">4</span>
+            <span class="campaign-title">Campagna Automatica</span>
+          </div>
+          <div class="campaign-content">
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Budget: <span class="green">10€/giorno</span></span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Bid fisso: <span class="amber">0,35€</span> per gruppo</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Inserire negative targeting</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="item-text">Aggiungere keywords/ASIN negativi</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MONITORAGGIO PRIMI 7 GIORNI -->
+    <div class="section amber">
+      <div class="section-header">
+        <div class="section-icon">📊</div>
+        <div>
+          <h2 class="section-title">Monitoraggio Primi 7 Giorni</h2>
+          <p class="section-subtitle">Periodo critico di raccolta dati puri: Non interferire troppo presto permette all'algoritmo di Amazon di apprendere e fornisce dati affidabili per le future ottimizzazioni.</p>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Controllo ogni 2 giorni</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Identificare keywords con <span class="rose">&gt;10 click</span> senza ordini</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Ridurre bid di <span class="amber">0,02€</span> se necessario</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Non modificare altro</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OTTIMIZZAZIONE POST 7 GIORNI -->
+    <div class="section emerald">
+      <div class="section-header">
+        <div class="section-icon">⚡</div>
+        <div>
+          <h2 class="section-title">Ottimizzazione Post 7 Giorni</h2>
+          <p class="section-subtitle">Momento cruciale per iniziare a ottimizzare basandosi sui dati reali: ti permette di eliminare gli sprechi e potenziare ciò che funziona, massimizzando il ROI.</p>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Calcolare ACOS di break even per ogni campagna</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Modificare bid secondo file ottimizzazione</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Spegnere i bid (<span class="rose">-0,02€</span>) per keywords &gt;10 click senza ordini</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Aumentare bid (<span class="green">+0,02€</span>) se siamo sotto l'ACOS di pareggio</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Diminuire il bid se siamo sopra l'ACOS di pareggio (<span class="rose">-0,02€</span> o <span class="rose">-0,05€</span>)</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Analizzare Search Terms performanti</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROUTINE SETTIMANALE -->
+    <div class="section cyan">
+      <div class="section-header">
+        <div class="section-icon">🔄</div>
+        <div>
+          <h2 class="section-title">Routine Settimanale</h2>
+          <p class="section-subtitle">La costanza nell'ottimizzazione è fondamentale. Una routine regolare permette di mantenere le campagne efficienti e rispondere rapidamente ai cambiamenti del mercato.</p>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Stabilire 2 giorni fissi per ottimizzazione</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Analizzare dati ultimi 14 giorni</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Aggiornare file Excel con:</span>
+        </div>
+        <div class="bullet-item">
+          <span class="bullet">•</span>
+          <span class="bullet-text">Royalties KDP</span>
+        </div>
+        <div class="bullet-item">
+          <span class="bullet">•</span>
+          <span class="bullet-text">Spesa ADS</span>
+        </div>
+        <div class="bullet-item">
+          <span class="bullet">•</span>
+          <span class="bullet-text">Calcolo netto</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Verificare budget giornaliero</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Mantenere attive tutte 4 le campagne</span>
+        </div>
+        
+        <div class="tip-box">
+          <p>💡 <span>Puoi trovare tutti questi punti sull'applicazione <span class="highlight">KDP Champ</span> che ti calcola tutto automaticamente</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUNTI CRITICI -->
+    <div class="section rose">
+      <div class="section-header">
+        <div class="section-icon">⚠️</div>
+        <div>
+          <h2 class="section-title">Punti Critici da Ricordare</h2>
+          <p class="section-subtitle">Sono gli elementi che spesso vengono sottovalutati ma che possono fare la differenza tra il successo e il fallimento di una campagna. Rappresentano le "regole d'oro" per mantenere le campagne sane nel lungo periodo.</p>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Aumentare budget se esaurito</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Controllare click ogni 3 giorni</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <span class="item-text">Considerare IVA e tassi di cambio per marketplace esteri</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      Checklist Amazon Ads • Strategia KDP
+    </div>
+  </div>
+
+  <script>
+    function toggleCheck(element) {
+      element.classList.toggle('checked');
+      saveProgress();
+    }
+
+    function saveProgress() {
+      const items = document.querySelectorAll('.checklist-item');
+      const states = Array.from(items).map(item => item.classList.contains('checked'));
+      localStorage.setItem('amazonAdsChecklist', JSON.stringify(states));
+    }
+
+    function loadProgress() {
+      const saved = localStorage.getItem('amazonAdsChecklist');
+      if (saved) {
+        const states = JSON.parse(saved);
+        const items = document.querySelectorAll('.checklist-item');
+        items.forEach((item, index) => {
+          if (states[index]) {
+            item.classList.add('checked');
+          }
+        });
+      }
+    }
+
+    // Load saved progress on page load
+    document.addEventListener('DOMContentLoaded', loadProgress);
+  </script>
+</body>
+</html>
